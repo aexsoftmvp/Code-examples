@@ -1,0 +1,91 @@
+// an example of a screen size mixin
+@mixin media-tablet-tablet-pro {
+  @media (min-width: $tablet-min) and (max-width: $tablet-pro-max) {
+    @content;
+  }
+}
+
+// an example of a mixin using for some buttons in modals
+@mixin btnOnHover($color: #625ee9, $useHover: true) {
+  color: $color;
+  border: 1px solid $color;
+  background-color: white;
+
+  &:not(:hover) {
+    box-shadow: none;
+  }
+
+  &:hover {
+    background-color: $color;
+    color: #ffffff;
+
+    @if ($useHover) {
+      box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18), 0 4px 15px 0 rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// an example of scss modules
+.signInModal {
+  :global {
+    .modal-body {
+      padding: 0 !important;
+
+      .sign-in-page {
+        color: #ffffff;
+        @include button;
+      }
+    }
+  }
+}
+
+.btn {
+  @include button;
+  background: $Branding_SecondaryPageBackgroundTextColor;
+
+  &:focus {
+    background-color: $Branding_SecondaryPageBackgroundColor;
+  }
+}
+
+// a random example
+.modal-body {
+  @include border-radius(8px);
+
+  input {
+    &:focus:not([readonly]) {
+      border-color: #b8c3d1 !important;
+      box-shadow: none !important;
+    }
+
+    &:not([disabled]):not(:focus).error {
+      @include errorBorder();
+    }
+  }
+
+  .add-button {
+    text-align: center;
+
+    > div {
+      padding: 10px 15px;
+    }
+
+    .add-teammates-button {
+      background: #fafbff;
+      @include border-radius(32px);
+      padding: 14px 24px;
+      text-transform: none;
+      box-shadow: none;
+      font-style: normal;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 100%;
+
+      svg {
+        path {
+          fill: #eb5757;
+        }
+      }
+    }
+  }
+}
